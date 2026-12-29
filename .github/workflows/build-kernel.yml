@@ -68,11 +68,11 @@ jobs:
     uses: ./.github/workflows/build-smartisan-r1-smartisanos-a8.yml
     secrets: inherit
 
-  build-smartisan-u3pro-lineageos18-a11:
-    name: "Smartisan U3 Pro (LineageOS 18 A11)"
+  build-fxtec-pro1:
+    name: "Fxtec Pro1"
     strategy:
       fail-fast: true
-    uses: ./.github/workflows/build-smartisan-u3pro-lineageos18-a11.yml
+    uses: ./.github/workflows/build-fxtec-pro1.yml
     secrets: inherit
 
   # Xiaomi
