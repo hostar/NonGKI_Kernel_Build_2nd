@@ -1,4 +1,4 @@
-name: Build Smartisan U3 Pro (LineageOS 18 A11)
+name: FxTec Pro1
 
 on:
   workflow_call:
