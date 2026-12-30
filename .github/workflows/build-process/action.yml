@@ -140,29 +140,21 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== DTBO environment ==="
-            env | grep -E 'DTC_OVERLAY|DTBO|DTC_' || true
+            echo "=== Build output directories ==="
+            find . -maxdepth 5 -type d \( -name KERNEL_OBJ -o -name out \) -print
 
-            echo "=== Overlay source ==="
-            ls -l arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5*
+            echo "=== Existing T5 build artifacts ==="
+            find . -type f \( -name '*msm8998-v2-qrd-skuk-t5*' -o -name '.*msm8998-v2-qrd-skuk-t5*' \) -print
 
-            echo "=== Overlay Makefile ==="
-            grep -n -B3 -A5 'msm8998-v2-qrd-skuk-t5' arch/arm64/boot/dts/qcom/Makefile
-            
-            
-            echo "======================"
-            
-            echo "=== DTBO build variables ==="
-            grep -n -E 'dtbo-y|dtbo-.*msm8998|dtbo-base' arch/arm64/boot/dts/qcom/Makefile
+            echo "=== Stale Image.gz-dtb dependency files ==="
+            find . -type f -name '.*Image.gz-dtb.cmd' -print
 
-            echo "=== Generated dependency references ==="
-            grep -R -n 'msm8998-v2-qrd-skuk-t5-overlay.dtbo.dtb' out/arch/arm64/boot/dts/qcom out/arch/arm64/boot 2>/dev/null || true
-
-            echo "=== Base DTB ==="
-            ls -l out/arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dtb || true
-
-            echo "=== Overlay output directory ==="
-            ls -la out/arch/arm64/boot/dts/qcom/ | grep -E 't5|dtbo' || true
+            echo "=== Overlay/base dependency declarations ==="
+            grep -R -n -E 'msm8998-v2-qrd-skuk-t5-overlay|dtbo-base|multi_depend' \
+              arch/arm64/boot/Makefile \
+              arch/arm64/boot/dts/Makefile \
+              arch/arm64/boot/dts/qcom/Makefile \
+              scripts/Makefile.lib
             
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
