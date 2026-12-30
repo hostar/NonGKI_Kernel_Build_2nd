@@ -152,14 +152,17 @@ runs:
             
             echo "======================"
             
-            echo "=== Device configuration ==="
-            grep -E 'CONFIG_DEVICE_FXTEC_QX1000|CONFIG_BUILD_ARM64_DT_OVERLAY|CONFIG_ARCH_MSM8998' out/.config
+            echo "=== DTBO build variables ==="
+            grep -n -E 'dtbo-y|dtbo-.*msm8998|dtbo-base' arch/arm64/boot/dts/qcom/Makefile
 
-            echo "=== Overlay verification rules ==="
-            grep -n -A30 -B5 'DTC_OVERLAY_TEST_EXT' scripts/Makefile.dtbo
+            echo "=== Generated dependency references ==="
+            grep -R -n 'msm8998-v2-qrd-skuk-t5-overlay.dtbo.dtb' out/arch/arm64/boot/dts/qcom out/arch/arm64/boot 2>/dev/null || true
 
-            echo "=== Make variables ==="
-            make -pn ARCH=arm64 LLVM=1 LLVM_IAS=1 DTC_OVERLAY_TEST_EXT= 2>/dev/null | grep -E '^DTC_OVERLAY_TEST_EXT|^dtbo-y|^dtbo-'
+            echo "=== Base DTB ==="
+            ls -l out/arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dtb || true
+
+            echo "=== Overlay output directory ==="
+            ls -la out/arch/arm64/boot/dts/qcom/ | grep -E 't5|dtbo' || true
             
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
