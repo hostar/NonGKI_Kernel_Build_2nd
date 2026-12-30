@@ -151,6 +151,16 @@ runs:
             
             
             echo "======================"
+            
+            echo "=== Device configuration ==="
+            grep -E 'CONFIG_DEVICE_FXTEC_QX1000|CONFIG_BUILD_ARM64_DT_OVERLAY|CONFIG_ARCH_MSM8998' .config
+
+            echo "=== Overlay verification rules ==="
+            grep -n -A30 -B5 'DTC_OVERLAY_TEST_EXT' scripts/Makefile.dtbo
+
+            echo "=== Make variables ==="
+            make -pn ARCH=arm64 LLVM=1 LLVM_IAS=1 DTC_OVERLAY_TEST_EXT= 2>/dev/null | grep -E '^DTC_OVERLAY_TEST_EXT|^dtbo-y|^dtbo-'
+            
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
               make -j"$(nproc --all)" CC="ccache clang" ${{ env.CUSTOM_CMDS }} ${{ env.EXTRA_CMDS }} O=out ARCH="$KERNEL_ARCH" security/selinux/
