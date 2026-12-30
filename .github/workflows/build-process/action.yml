@@ -153,7 +153,7 @@ runs:
             echo "======================"
             
             echo "=== Device configuration ==="
-            grep -E 'CONFIG_DEVICE_FXTEC_QX1000|CONFIG_BUILD_ARM64_DT_OVERLAY|CONFIG_ARCH_MSM8998' .config
+            grep -E 'CONFIG_DEVICE_FXTEC_QX1000|CONFIG_BUILD_ARM64_DT_OVERLAY|CONFIG_ARCH_MSM8998' out/.config
 
             echo "=== Overlay verification rules ==="
             grep -n -A30 -B5 'DTC_OVERLAY_TEST_EXT' scripts/Makefile.dtbo
