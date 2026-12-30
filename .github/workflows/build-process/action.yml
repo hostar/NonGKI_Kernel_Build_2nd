@@ -140,26 +140,25 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== How are the ARM64 T5 files created? ==="
-            grep -R -n -E 'msm8998-v2-qrd-skuk-t5|arch/arm/boot/dts/qcom' \
-                .github scripts 2>/dev/null || true
+            echo "=== DTS directory symlink ==="
+            ls -ld arch/arm64/boot/dts/qcom
+            readlink arch/arm64/boot/dts/qcom
+            readlink -f arch/arm64/boot/dts/qcom
 
-            echo "=== Git status for T5 files ==="
-            git status --short --untracked-files=all | grep 'msm8998-v2-qrd-skuk-t5' || true
+            echo "=== DTB/DTBO rules around compilation ==="
+            sed -n '315,340p' scripts/Makefile.lib
 
-            echo "=== Ignore rules for ARM64 T5 files ==="
-            git check-ignore -v \
-                arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dts \
-                arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5-overlay.dts || true
+            echo "=== All dot-target references ==="
+            grep -R -n 'dot-target.*dtb\|dtbo.*dtb\|DTC_OVERLAY_TEST' \
+                arch/arm64 scripts
 
-            echo "=== DTB/DTBO build rules ==="
-            grep -n -E 'dtbo|dtb|DTC_OVERLAY_TEST|depfile|dot-target' \
-                scripts/Makefile.lib arch/arm64/boot/dts/Makefile \
-                arch/arm64/boot/Makefile
+            echo "=== Overlay-specific generated files ==="
+            find out -type f -o -type l | grep -E 't5|dtbo|\.cmd$' | head -100
 
-            echo "=== T5 DTS contents ==="
-            cat arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dts
-            cat arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5-overlay.dts
+            echo "=== Build command ==="
+            grep -n -A5 -B5 'Image.gz-dtb' arch/arm64/boot/Makefile
+            
+            echo "=======log end here========="
             
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
