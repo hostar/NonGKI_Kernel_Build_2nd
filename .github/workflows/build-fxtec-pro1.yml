@@ -10,7 +10,7 @@ env:
   DEVICE_CODENAME : "pro1"
 
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
-  EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 DTC_OVERLAY_TEST_EXT="
+  EXTRA_CMDS : "LLVM=1 LLVM_IAS=1 DTC_OVERLAY_TEST_EXT= V=1"
 
   KERNEL_SOURCE : "https://github.com/LineageOS/android_kernel_fxtec_msm8998.git"
   KERNEL_BRANCH : "lineage-22.2"

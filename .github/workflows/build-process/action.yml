@@ -140,23 +140,14 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== DTS directory symlink ==="
-            ls -ld arch/arm64/boot/dts/qcom
-            readlink arch/arm64/boot/dts/qcom
-            readlink -f arch/arm64/boot/dts/qcom
+            echo "=== Complete overlay Makefile ==="
+            cat scripts/Makefile.dtbo
 
-            echo "=== DTB/DTBO rules around compilation ==="
-            sed -n '315,340p' scripts/Makefile.lib
+            echo "=== Overlay Makefile with line numbers ==="
+            nl -ba scripts/Makefile.dtbo
 
-            echo "=== All dot-target references ==="
-            grep -R -n 'dot-target.*dtb\|dtbo.*dtb\|DTC_OVERLAY_TEST' \
-                arch/arm64 scripts
-
-            echo "=== Overlay-specific generated files ==="
-            find out -type f -o -type l | grep -E 't5|dtbo|\.cmd$' | head -100
-
-            echo "=== Build command ==="
-            grep -n -A5 -B5 'Image.gz-dtb' arch/arm64/boot/Makefile
+            echo "=== Overlay-related variables in build environment ==="
+            env | sort | grep -E 'DTC|DTBO|EXTRA_CMDS|ARCH|LLVM'
             
             echo "=======log end here========="
             
