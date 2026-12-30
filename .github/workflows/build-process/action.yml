@@ -140,14 +140,19 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== Complete overlay Makefile ==="
-            cat scripts/Makefile.dtbo
+            echo "=== Appended DTB configuration ==="
+            grep -R -n 'BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES' \
+                arch/arm64 Kconfig* .
 
-            echo "=== Overlay Makefile with line numbers ==="
-            nl -ba scripts/Makefile.dtbo
+            echo "=== ARM64 boot Makefile ==="
+            sed -n '1,55p' arch/arm64/boot/Makefile
 
-            echo "=== Overlay-related variables in build environment ==="
-            env | sort | grep -E 'DTC|DTBO|EXTRA_CMDS|ARCH|LLVM'
+            echo "=== Active config value ==="
+            grep 'CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES' out/.config
+
+            echo "=== Pro1 defconfig value ==="
+            grep 'CONFIG_BUILD_ARM64_APPENDED_DTB_IMAGE_NAMES' \
+                arch/arm64/configs/lineage-pro1_defconfig || true
             
             echo "=======log end here========="
             
