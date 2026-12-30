@@ -139,6 +139,17 @@ runs:
           if [[ "$build_clang" == "true" ]]; then
             echo "======================"
             echo "=Execute Clang Build ="
+            
+            echo "=== DTBO environment ==="
+            env | grep -E 'DTC_OVERLAY|DTBO|DTC_' || true
+
+            echo "=== Overlay source ==="
+            ls -l arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5*
+
+            echo "=== Overlay Makefile ==="
+            grep -n -B3 -A5 'msm8998-v2-qrd-skuk-t5' arch/arm64/boot/dts/qcom/Makefile
+            
+            
             echo "======================"
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
