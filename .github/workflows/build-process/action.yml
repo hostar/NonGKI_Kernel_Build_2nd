@@ -140,21 +140,26 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== Build output directories ==="
-            find . -maxdepth 5 -type d \( -name KERNEL_OBJ -o -name out \) -print
+            echo "=== ARM64 T5 source files ==="
+            ls -l arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5* 2>&1
 
-            echo "=== Existing T5 build artifacts ==="
-            find . -type f \( -name '*msm8998-v2-qrd-skuk-t5*' -o -name '.*msm8998-v2-qrd-skuk-t5*' \) -print
+            echo "=== ARM T5 source files ==="
+            ls -l arch/arm/boot/dts/qcom/msm8998-v2-qrd-skuk-t5* 2>&1
 
-            echo "=== Stale Image.gz-dtb dependency files ==="
-            find . -type f -name '.*Image.gz-dtb.cmd' -print
+            echo "=== Are ARM64 files tracked by git? ==="
+            git ls-files '*msm8998-v2-qrd-skuk-t5*'
 
-            echo "=== Overlay/base dependency declarations ==="
-            grep -R -n -E 'msm8998-v2-qrd-skuk-t5-overlay|dtbo-base|multi_depend' \
-              arch/arm64/boot/Makefile \
-              arch/arm64/boot/dts/Makefile \
-              arch/arm64/boot/dts/qcom/Makefile \
-              scripts/Makefile.lib
+            echo "=== multi_depend implementation ==="
+            sed -n '180,210p' scripts/Makefile.lib
+
+            echo "=== ARM64 Qualcomm DT Makefile ==="
+            sed -n '145,180p' arch/arm64/boot/dts/qcom/Makefile
+
+            echo "=== ARM64 DT build rules ==="
+            grep -n -E 'dtbo|dtb-base|multi_depend|Image.gz-dtb' \
+                arch/arm64/boot/dts/Makefile \
+                arch/arm64/boot/Makefile \
+                scripts/Makefile.lib
             
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
