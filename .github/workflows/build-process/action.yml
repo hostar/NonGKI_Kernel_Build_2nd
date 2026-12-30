@@ -140,26 +140,26 @@ runs:
             echo "======================"
             echo "=Execute Clang Build ="
             
-            echo "=== ARM64 T5 source files ==="
-            ls -l arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5* 2>&1
+            echo "=== How are the ARM64 T5 files created? ==="
+            grep -R -n -E 'msm8998-v2-qrd-skuk-t5|arch/arm/boot/dts/qcom' \
+                .github scripts 2>/dev/null || true
 
-            echo "=== ARM T5 source files ==="
-            ls -l arch/arm/boot/dts/qcom/msm8998-v2-qrd-skuk-t5* 2>&1
+            echo "=== Git status for T5 files ==="
+            git status --short --untracked-files=all | grep 'msm8998-v2-qrd-skuk-t5' || true
 
-            echo "=== Are ARM64 files tracked by git? ==="
-            git ls-files '*msm8998-v2-qrd-skuk-t5*'
+            echo "=== Ignore rules for ARM64 T5 files ==="
+            git check-ignore -v \
+                arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dts \
+                arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5-overlay.dts || true
 
-            echo "=== multi_depend implementation ==="
-            sed -n '180,210p' scripts/Makefile.lib
+            echo "=== DTB/DTBO build rules ==="
+            grep -n -E 'dtbo|dtb|DTC_OVERLAY_TEST|depfile|dot-target' \
+                scripts/Makefile.lib arch/arm64/boot/dts/Makefile \
+                arch/arm64/boot/Makefile
 
-            echo "=== ARM64 Qualcomm DT Makefile ==="
-            sed -n '145,180p' arch/arm64/boot/dts/qcom/Makefile
-
-            echo "=== ARM64 DT build rules ==="
-            grep -n -E 'dtbo|dtb-base|multi_depend|Image.gz-dtb' \
-                arch/arm64/boot/dts/Makefile \
-                arch/arm64/boot/Makefile \
-                scripts/Makefile.lib
+            echo "=== T5 DTS contents ==="
+            cat arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5.dts
+            cat arch/arm64/boot/dts/qcom/msm8998-v2-qrd-skuk-t5-overlay.dts
             
             if [[ "${BASEBAND_GUARD_ENABLE:-}" == "true" ]]; then
               # shellcheck disable=SC2086
